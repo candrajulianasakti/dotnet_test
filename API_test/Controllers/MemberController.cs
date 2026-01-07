@@ -18,14 +18,29 @@ namespace API_test.Controllers
             return members;
         }
 
+        // return 1 object
+        // [HttpGet("{id}")]
+        // public ActionResult<AppUser> GetMember(string id)
+        // {
+        //     var member = context.Users.Find(id);
+            
+        //     if (member == null) return NotFound();
+
+        //     return member;
+        // }
+
+        // return array object to set as Dynamic response both get 1 member or all members
         [HttpGet("{id}")]
-        public ActionResult<AppUser> GetMember(string id)
+        public ActionResult<List<AppUser>> GetMember(string id)
         {
+            var members = new List<AppUser>();
             var member = context.Users.Find(id);
+            
+            if (member != null) {
+                members.Add(member);
+            }
 
-            if (member == null) return NotFound();
-
-            return member;
+            return members;
         }
     }
 
